@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit
 
-## Getting Started
+A real-time satellite tracker: an interactive 3D globe showing the ISS, Starlink, GPS, weather, and communications satellites orbiting Earth, powered by live TLE data from [CelesTrak](https://celestrak.org) and SGP4 propagation.
 
-First, run the development server:
+## Stack
+
+- Next.js 15 (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui
+- Three.js + `@react-three/fiber`/`drei` for the globe, `satellite.js` for orbital mechanics
+- Zustand for app state, Framer Motion for UI motion
+- A Web Worker propagates the full satellite swarm off the main thread; the selected/followed satellite gets smooth per-frame propagation on the main thread
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). No API keys or environment variables are required — satellite data is fetched live from CelesTrak's public endpoints and cached in-memory on the server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/                 Routes: homepage shell + /api/satellites (CelesTrak proxy)
+components/globe/    Three.js scene: Earth, atmosphere, satellite field, orbit/ground track lines, camera rig
+components/panels/   Sidebar, search/filter, satellite list, detail panel, pass predictions, globe controls
+components/layout/   Header
+hooks/               Data loading, satellite position tracking, URL sync, media queries
+lib/                 Orbital mechanics (satellite.js wrappers), CelesTrak client, geo helpers, propagation worker
+store/               Zustand store (selection, filters, favorites, toggles)
+types/               Shared satellite/category types
+```
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Satellite selection, follow mode, and view toggles are synced to the URL (`?sat=25544&follow=1`) for shareable links.
+- Favorites and a few view preferences persist to `localStorage`.
+- Deploys to Vercel with zero configuration.
