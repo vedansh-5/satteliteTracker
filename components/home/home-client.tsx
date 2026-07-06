@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/panels/sidebar";
 import { DetailPanelHost } from "@/components/panels/detail-panel-host";
 import { GlobeControls } from "@/components/panels/globe-controls";
+import { ChatPanel } from "@/components/chat/chat-panel";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useSatelliteData } from "@/hooks/use-satellite-data";
 import { useUrlSync } from "@/hooks/use-url-sync";
@@ -48,6 +49,8 @@ export function HomeClient() {
           <GlobeControls />
         </div>
       </div>
+
+      <ChatPanel />
 
       <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <SheetContent

@@ -86,7 +86,7 @@ interface LookAngleResult {
   range: number;
 }
 
-function getLookAngles(
+export function getLookAngles(
   satrec: SatRec,
   observer: Observer,
   date: Date

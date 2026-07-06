@@ -1,11 +1,12 @@
 "use client";
 
-import { Minus, MoonStar, Plus, RotateCcw, Route, Waypoints } from "lucide-react";
+import { Minus, MoonStar, Plus, RotateCcw, Route, Sparkles, Waypoints } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useSatelliteStore } from "@/store/satellite-store";
+import { useChatStore } from "@/store/chat-store";
 
 function ControlButton({
   label,
@@ -25,6 +26,7 @@ function ControlButton({
           type="button"
           size="icon"
           variant="ghost"
+          aria-label={label}
           onClick={onClick}
           className={cn("h-8 w-8", active && "bg-primary/20 text-primary")}
         >
@@ -44,9 +46,19 @@ export function GlobeControls() {
   const dayNightShading = useSatelliteStore((s) => s.dayNightShading);
   const setDayNight = useSatelliteStore((s) => s.setDayNight);
   const triggerCameraAction = useSatelliteStore((s) => s.triggerCameraAction);
+  const chatOpen = useChatStore((s) => s.panelOpen);
+  const setChatOpen = useChatStore((s) => s.setPanelOpen);
 
   return (
     <div className="glass-panel pointer-events-auto flex flex-col gap-1 rounded-xl p-1">
+      <ControlButton
+        label="Ask Orbit about a location"
+        active={chatOpen}
+        onClick={() => setChatOpen(!chatOpen)}
+      >
+        <Sparkles className="h-4 w-4" />
+      </ControlButton>
+      <Separator className="my-0.5" />
       <ControlButton label="Zoom in" onClick={() => triggerCameraAction("zoomIn")}>
         <Plus className="h-4 w-4" />
       </ControlButton>
